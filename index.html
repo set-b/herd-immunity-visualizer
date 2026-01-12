@@ -89,6 +89,53 @@
             <button id="help-btn">? Help</button>
         </div>
     </div>
+
+    <div id="help-modal" style="display: none;">
+        <div id="help-modal-content">
+            <div id="help-modal-header">
+                <span id="help-modal-close">&times;</span>
+            </div>
+            <h3>Here is an explanation of what each button and field does:</h3>
+
+            <p>Play/Pause: starts, pauses, and resumes the pandemic simulation of the visualizer.</p>
+
+            <p>Reset: Stops the visualizer simulation and clears the rendered population.</p>
+
+            <p>Speed: This dropdown menu item can be used to determine how fast the visualizer runs during the pandemic simulation.</p>
+
+            <p>Infection Rate: Controls the probability that an individual population pawn 
+                will become infected when exposed to another infected pawn.</p>
+
+            <p>Vaccination Rate: Controls the probability that a pawn will get vaccinated.</p>
+
+            <p>Fatality Rate: Controls the probability that an infected will die in the following turns from disease.</p>
+
+            <p>Immunocompromised Rate: Controls the probability that pawns with immunocompromised 
+                "immunityLevels" will appear when first rendering the population. 
+                Immunocompromised pawns are more likelyto die from infection.</p>
+
+            <p>Population Size: Controls the amount of population pawns rendered 
+                when the visualizer runs the simulation (it is recommended to render under 200 pawns).</p>
+
+            <p>POPULATION STATUS</p>
+
+            <p>This contains the counts of pawns according to each color-coded status.</p>
+
+            <p>Light Blue: Healthy</p>
+            <p>Yellow: Immunocompromised</p>
+            <p>Green: Resistant</p>
+            <p>Orange (Highlight): Exposed</p>
+            <p>Red: Symptomatic</p>
+            <p>Dark Gray: Dead</p>
+
+            <p>* Note that a "green highlight", indicating that 
+                a pawn has been vaccinated but it not yet developed immunity, has not been included in the count. 
+                This is to avoid confusing the user.</p>
+
+            <p>Day: Shows the number of "days" or "turns" that have passed in the simulation run.</p>
+        </div>
+    </div>
+
     <script type="module" src="src/main.js"></script>
 </body>
 </html>

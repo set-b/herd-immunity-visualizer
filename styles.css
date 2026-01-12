@@ -34,6 +34,45 @@ body {
     gap: 20px;
 }
 
+#help-modal {
+    padding: 0;
+    z-index: 10;
+    top: 10px;
+    max-height: 90vh;
+    overflow-y: auto;
+    left: 20px;
+    width: fit-content;
+    width: 400px;
+    color: white;
+    position: absolute;
+    background-color: rgba(0,0,0,0.85);
+    border-radius: 10px;
+}
+
+#help-modal p {
+    margin-bottom: 10px;
+}
+
+#help-modal-header {
+    position: sticky;
+    top: 0;
+    background-color: rgba(0, 0, 0, 1);
+    text-align: right;
+    padding: 10px 15px;
+    margin: 0;
+    z-index: 1;
+}
+
+#help-modal-close {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#help-modal-content {
+    position: relative;
+    padding: 0 20px 20px 20px;
+}
+
 @media (max-height: 800px) {
     #ui-panel {
         top: 10px;

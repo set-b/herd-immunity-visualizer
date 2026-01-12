@@ -13,6 +13,8 @@ export const UISTATE = {
     GAME_STARTED: false
 };
 
+
+
 export function initUIListeners(scene, highlightLayer) {
     const infection_slider = document.getElementById('infection-rate');
 
@@ -77,7 +79,17 @@ export function initUIListeners(scene, highlightLayer) {
         UISTATE.POPULATION_SIZE = value;
     });
 
-    // still need help button somewhere
+    const help_modal = document.getElementById('help-modal');
+
+    const help_btn = document.getElementById('help-btn');
+    help_btn.onclick = function() {
+        help_modal.style.display = 'block';
+    }
+
+    const close_span = document.getElementById('help-modal-close');
+    close_span.onclick = function() {
+        help_modal.style.display = 'none';
+    }
 }
 
 export function updateStatsDisplay(counts) {
