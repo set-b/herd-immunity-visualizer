@@ -100,6 +100,7 @@ export function startGame(scene, highlightLayer) {
 
 export function executeTurn(pawnArray){ // put this in observable?
     // need to add delay when symptoms onset.
+    console.log('executeTurn called, DAY:', UISTATE.DAY);
     const immunocompromisedModifier = 0.2;
 
     for (let row = 0; row < pawnArray.length; row++){

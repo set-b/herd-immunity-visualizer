@@ -52,7 +52,11 @@ export async function createScene(engine, canvas, audioManager){
         const symptomatic_counter = parseInt(document.getElementById('symptomatic-count').textContent);
 
         if (UISTATE.PAUSE || pawnArrayState.PAWN_ARRAY === null) return;
-       
+
+        if (pawnArrayState.PAWN_ARRAY !== null && lastTurnTime === 0) {
+            lastTurnTime = performance.now();
+        }
+
         const now = performance.now();
         const timeDelay = 5000 / UISTATE.SPEED;
         let pandemicUnderway = (exposed_counter > 0 || 

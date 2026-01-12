@@ -74,7 +74,6 @@ export function initUIListeners(scene, highlightLayer) {
     const population_size_input = document.getElementById('population-size');
     population_size_input.addEventListener('input', (e) => {
         let value = parseInt(e.target.value);
-        // add isNaN after pressing pause/play
         e.target.value = value;
         UISTATE.POPULATION_SIZE = value;
     });
