@@ -59,7 +59,7 @@ This contains the counts of pawns according to each color-coded status.
 | Red | Symptomatic |
 | Dark Gray | Dead |
 
-* Note that a "green highlight", indicating that a pawn has been vaccinated but it not yet developed immunity, has not been included in the count. This is to avoid confusing the user.
+* Note that a "green highlight", indicating that a pawn has been vaccinated but has not yet developed immunity has not been included in the count. This is to avoid confusing the user.
 
 ### Day
 
