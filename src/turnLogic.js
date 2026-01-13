@@ -17,10 +17,7 @@ export function validatePopulationSize() {
     return isValid;
 }
 
-export function spawnPawns(scene, highlightLayer) { // look at this again
-    // might turn this whole file into a class to instantiate with scene as part of constructor method
-    // could call it gameLogicHandler.js
-    // might not be necessary to export every function?
+export function spawnPawns(scene, highlightLayer) {
 
     const pawnsPerRow = Math.ceil(Math.sqrt(UISTATE.POPULATION_SIZE));
     const spacing = 2;
@@ -98,8 +95,7 @@ export function startGame(scene, highlightLayer) {
     UISTATE.GAME_STARTED = true;
 }
 
-export function executeTurn(pawnArray){ // put this in observable?
-    // need to add delay when symptoms onset.
+export function executeTurn(pawnArray){
     console.log('executeTurn called, DAY:', UISTATE.DAY);
     const immunocompromisedModifier = 0.2;
 
@@ -119,8 +115,8 @@ export function executeTurn(pawnArray){ // put this in observable?
                 updateNeighboringPawns(pawnArray, row, col);
 
                 if (pawn.healthState === HealthState.EXPOSED){
-                    if (pawnStatusCalculation(UISTATE.INFECTION_RATE)){
-                        pawn.getSick(); //why is this yellow?
+                    if (pawnStatusCalculation(UISTATE.SYMPTOM_ONSET_RATE)){
+                        pawn.getSick();
                     }
                 }
 
@@ -159,7 +155,7 @@ export function executeTurn(pawnArray){ // put this in observable?
     updateCounts(pawnArray);
 }
 
-export function updateNeighboringPawns(pawnArray, row, col){ // CHECK THIS!!!
+export function updateNeighboringPawns(pawnArray, row, col){
     const directions = [
         [-1,0], [1,0], [0,-1], [0,1],
         [-1,-1], [-1,1], [1, -1], [1,1]
@@ -169,7 +165,6 @@ export function updateNeighboringPawns(pawnArray, row, col){ // CHECK THIS!!!
         const neighborRow = row + r;
         const neighborColumn = col + c;
 
-        // check that it's not out of bounds
         if (neighborRow >= 0 && neighborRow < pawnArray.length &&
             neighborColumn >= 0 && neighborColumn < pawnArray[neighborRow].length
         ) {
@@ -188,7 +183,6 @@ export function updateNeighboringPawns(pawnArray, row, col){ // CHECK THIS!!!
 }
 
 function updateCounts(pawnArray) {
-    // update the counts in the UISTATE file here
     const counts = {
         normal: 0,
         immunocompromised: 0,
@@ -199,7 +193,6 @@ function updateCounts(pawnArray) {
     };
 
     const flatArray = pawnArray.flat();
-    // for loop on all pawns to check statuses
     for (let index = 0; index < flatArray.length; index++) {
         const pawn = flatArray[index];
         
@@ -235,5 +228,3 @@ function updateCounts(pawnArray) {
     let day = UISTATE.DAY + 1;
     updateDayDisplay(day);
 }
-
-// TODO: updateCounts, make sure logic works, somehow get it to run in onbeforerenderobservable or something

@@ -4,9 +4,7 @@ export const pawnArrayState = {
     PAWN_ARRAY: null
 };
 
-export function reset() { // triggered by UISTATE.RESET in event listener in uiState.js
-
-    // perhaps the start game function or something?
+export function reset() {
 
     UISTATE.GAME_STARTED = false;
     UISTATE.DAY = 0;
@@ -17,16 +15,13 @@ export function reset() { // triggered by UISTATE.RESET in event listener in uiS
             let pawn = pawnArray[index];
             if (pawn){
                 pawn.mesh.dispose();
-                // still showing up in console why?
-                // console.log(pawn);
             }
         }
     }
-
-    // not resetting properly
 
     const endSimulationText = document.getElementById('simulation-ended');
     endSimulationText.style.display = 'none';
 
     pawnArrayState.PAWN_ARRAY = null
+    UISTATE.LAST_TURN_TIME = 0;
 }

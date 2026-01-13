@@ -10,7 +10,9 @@ export const UISTATE = {
     IMMUNOCOMPROMISED_RATE: 5,
     POPULATION_SIZE: 50,
     DAY: 0,
-    GAME_STARTED: false
+    GAME_STARTED: false,
+    LAST_TURN_TIME: 0,
+    SYMPTOM_ONSET_RATE: 30
 };
 
 
@@ -18,7 +20,6 @@ export const UISTATE = {
 export function initUIListeners(scene, highlightLayer) {
     const infection_slider = document.getElementById('infection-rate');
 
-    // still dont know what onStart does
     const play_pause_button = document.getElementById('play-pause');
     play_pause_button.addEventListener('click', () => {
         UISTATE.PAUSE = !UISTATE.PAUSE;
@@ -29,7 +30,6 @@ export function initUIListeners(scene, highlightLayer) {
         } 
     });
 
-    // still dont know what onreset does
     const reset_button = document.getElementById('reset');
     reset_button.addEventListener('click', () => {
         UISTATE.PAUSE = true;
